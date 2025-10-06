@@ -1,0 +1,182 @@
+/* --- Global Reset & Body Styles (Dark Mode) --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif; /* You may need to import Poppins font */
+}
+
+body {
+    background: #222; /* Dark background for the page */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+/* --- Card (Main Container) Styles --- */
+.card {
+    width: 90%;
+    max-width: 400px; /* Made the card slightly narrower */
+    background: linear-gradient(135deg, #3a3b3c, #1c1e21); /* Dark grey gradient fallback */
+    color: #fff;
+    border-radius: 25px; /* Softer border radius */
+    padding: 30px;
+    text-align: center;
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.5); /* Stronger, modern shadow */
+    transition: background 0.5s ease-in-out, box-shadow 0.3s ease-in-out;
+}
+
+/* --- Search Bar Styles --- */
+.search {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 30px;
+}
+
+.search input {
+    border: 0;
+    outline: 0;
+    background: #333; /* Dark input background */
+    color: #fff;
+    padding: 12px 25px;
+    height: 50px;
+    border-radius: 25px;
+    flex: 1;
+    margin-right: 16px;
+    font-size: 16px;
+    box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.2);
+    transition: background 0.3s;
+}
+
+.search button {
+    border: 0;
+    outline: 0;
+    background: #333; /* Dark button background */
+    border-radius: 50%;
+    width: 50px;
+    height: 50px;
+    cursor: pointer;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.4);
+    transition: background 0.3s, transform 0.1s;
+}
+
+.search button img {
+    width: 18px;
+}
+
+.search button:active {
+    transform: scale(0.95);
+}
+
+/* --- Weather Display Styles --- */
+.weather {
+    display: none;
+    padding-top: 10px;
+}
+
+.weather-icon {
+    width: 120px; /* Slightly larger icon */
+    margin-top: 20px;
+    margin-bottom: 20px;
+}
+
+.weather h1 {
+    font-size: 80px;
+    font-weight: 600;
+    line-height: 1;
+}
+
+.weather h2 {
+    font-size: 36px;
+    font-weight: 400;
+    margin-top: 5px;
+    margin-bottom: 40px;
+}
+
+/* --- Details (Humidity/Wind) Styles --- */
+.details {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 10px;
+    margin-top: 20px;
+}
+
+.col {
+    display: flex;
+    align-items: center;
+    text-align: left;
+    min-width: 120px;
+}
+
+.col img {
+    width: 40px;
+    margin-right: 10px;
+}
+
+.humidity, .wind {
+    font-size: 24px;
+    font-weight: 500;
+}
+
+.col p:last-child {
+    font-size: 14px;
+    opacity: 0.8;
+}
+
+/* --- Error Message Styles --- */
+.error {
+    text-align: left;
+    margin-left: 10px;
+    font-size: 14px;
+    color: #ff6666; /* Light red for errors */
+    display: none;
+}
+
+
+/* ------------------------------------------- */
+/* --- Dynamic Background Color Classes (New Theme Colors) --- */
+/* ------------------------------------------- */
+
+/* Default/Initial/Fallback Background */
+.card { /* Re-applying the initial dark gradient */
+    background: linear-gradient(135deg, #3a3b3c, #1c1e21); 
+}
+
+/* Error/404 */
+.error-bg {
+    background: linear-gradient(135deg, #cc0000, #ff6666);
+}
+
+/* Weather-specific colors */
+.clear-bg {
+    background: linear-gradient(135deg, #3a7bd5, #00d2ff); /* Bright Blue Sky */
+}
+
+.clouds-bg {
+    background: linear-gradient(135deg, #6c757d, #adb5bd); /* Soft Grey/Cloudy */
+}
+
+.rain-bg, .drizzle-bg {
+    background: linear-gradient(135deg, #495057, #6c757d); /* Rainy Grey/Blue */
+}
+
+.mist-bg {
+    background: linear-gradient(135deg, #b0c4de, #e9ecef); /* Light Hazy Blue/White */
+}
+
+.snow-bg {
+    background: linear-gradient(135deg, #e0f2f7, #ffffff); /* Bright Snow White */
+    color: #333; /* Change text color for white background */
+}
+.snow-bg h2, .snow-bg .col p:last-child {
+    color: #333;
+}
+
+
+.thunder-bg {
+    background: linear-gradient(135deg, #0f0c29, #302b63); /* Deep Purple/Electric */
+}

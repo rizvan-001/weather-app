@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Check Weather</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="card">
+    <div class="search">
+       <input type="text" placeholder="Enter City Name" spellcheck="false">
+      <button><img src="images/search.png" alt="Search icon"></button>
+    </div>
+    <div class="error" style="display: none;">
+        <p>Invalid City Name</p>
+    </div>
+    <div class="weather">
+                <h2 class="city">New York</h2>
+        <h1 class="temp">22°C</h1>
+        
+                <img src="images/rain.png" class="weather-icon" alt="Weather icon">
+        
+                <div class="details">
+            <div class="col">
+              <img src="images/humidity.png" alt="Humidity icon">
+              <div>
+                <p class="humidity">50%</p>
+                <p>Humidity</p>
+              </div>
+            </div>
+            <div class="col">
+              <img src="images/wind.png" alt="Wind icon">
+              <div>
+                <p class="wind">15 km/h</p>
+                <p>Wind Speed</p>
+              </div>
+            </div>
+        </div>
+    </div>
+  </div>
+
+  <script>
+    // NOTE: This API key is visible to users. For production, hide it on a backend server.
+    const apiKey = "047fbaf7263eae90b7672ee974553e20"; 
+    const apiUrl = "https://api.openweathermap.org/data/2.5/weather?units=metric&q=";
+
+    const searchBox = document.querySelector(".search input");
+    const searchBtn = document.querySelector(".search button");
+    const weatherIcon = document.querySelector(".weather-icon");
+    const weatherDisplay = document.querySelector(".weather");
+    const errorDisplay = document.querySelector(".error");
+    const weatherCard = document.querySelector(".card");
+
+    async function checkWeather(city) {
+        errorDisplay.style.display = "none";
+        // Reset card class list to base 'card' before applying new background
+        weatherCard.className = 'card';
+        
+        // FIXED ERROR: Correct Fetch URL using template literals
+        const response = await fetch(`${apiUrl}${city}&appid=${apiKey}`);
+
+        if (response.status === 404) {
+            // Improved error handling
+            weatherDisplay.style.display = "none";
+            errorDisplay.style.display = "block";
+            weatherCard.classList.add('error-bg'); 
+            return;
+        }
+
+        const data = await response.json();
+
+        document.querySelector(".city").innerHTML = data.name;
+        document.querySelector(".temp").innerHTML = Math.round(data.main.temp) + "°C";
+        document.querySelector(".humidity").innerHTML = data.main.humidity + "%";
+        
+        // Wind speed conversion (m/s to km/h) for accuracy
+        const windSpeedKmh = (data.wind.speed * 3.6).toFixed(1); 
+        document.querySelector(".wind").innerHTML = windSpeedKmh + " km/h";
+
+        // Weather icon and background color logic
+        const weather = data.weather[0].main;
+        if (weather === "Clouds") {
+            weatherIcon.src = "images/clouds.png";
+            weatherCard.classList.add('clouds-bg');
+        } else if (weather === "Clear") {
+            weatherIcon.src = "images/clear.png";
+            weatherCard.classList.add('clear-bg');
+        } else if (weather === "Rain") {
+            weatherIcon.src = "images/rain.png";
+            weatherCard.classList.add('rain-bg');
+        } else if (weather === "Drizzle") {
+            weatherIcon.src = "images/drizzle.png";
+            weatherCard.classList.add('drizzle-bg');
+        } else if (["Mist", "Haze", "Fog", "Smoke"].includes(weather)) {
+            weatherIcon.src = "images/mist.png";
+            weatherCard.classList.add('mist-bg');
+        } else if (weather === "Snow") {
+            weatherIcon.src = "images/snow.png";
+            weatherCard.classList.add('snow-bg');
+        } else if (weather === "Thunderstorm") {
+            weatherIcon.src = "images/thunder.png";
+            weatherCard.classList.add('thunder-bg');
+        } else {
+            weatherIcon.src = "images/weather-default.png"; 
+            weatherCard.classList.add('default-bg');
+        }
+
+        weatherDisplay.style.display = "block";
+    }
+
+    searchBtn.addEventListener("click", () => {
+        checkWeather(searchBox.value.trim());
+    });
+
+    // Added Enter key functionality
+    searchBox.addEventListener("keydown", (e) => {
+        if (e.key === "Enter") {
+            checkWeather(searchBox.value.trim());
+        }
+    });
+
+    checkWeather("Bangalore");
+  </script>
+</body>
+</html>
